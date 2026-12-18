@@ -1,0 +1,14 @@
+# .NET build output
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Collector's offline queue and local test output
+collector/queue/
+*.local.json
+
+# Local secrets (never commit real connection strings or API keys)
+appsettings.Local.json
+.env

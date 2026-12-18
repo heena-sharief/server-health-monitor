@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Health Monitor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Server Health Monitor</h1>
+      <p class="subtitle">Live status, open alerts and disk capacity forecasts</p>
+    </div>
+    <p class="updated" id="updated" aria-live="polite">Loading…</p>
+  </header>
+
+  <main>
+    <!-- Counts by status -->
+    <section class="tiles" aria-label="Server status summary">
+      <div class="tile"><span class="tile-label">Servers</span><span class="tile-value" id="count-total">–</span></div>
+      <div class="tile ok"><span class="tile-label">OK</span><span class="tile-value" id="count-ok">–</span></div>
+      <div class="tile warning"><span class="tile-label">Warning</span><span class="tile-value" id="count-warning">–</span></div>
+      <div class="tile critical"><span class="tile-label">Critical</span><span class="tile-value" id="count-critical">–</span></div>
+      <div class="tile stale"><span class="tile-label">Not reporting</span><span class="tile-value" id="count-stale">–</span></div>
+    </section>
+
+    <section aria-labelledby="servers-heading">
+      <h2 id="servers-heading">Servers</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Server</th><th>Status</th><th>CPU</th><th>Memory</th><th>Fullest disk</th><th>Last report</th>
+            </tr>
+          </thead>
+          <tbody id="servers-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="alerts-heading">
+      <h2 id="alerts-heading">Open alerts</h2>
+      <ul class="alerts" id="alerts-list"></ul>
+    </section>
+
+    <section aria-labelledby="capacity-heading">
+      <h2 id="capacity-heading">Disk capacity forecast <span class="hint">(last 30 days)</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Server</th><th>Drive</th><th>Used now</th><th>Growth per day</th><th>Full in</th><th>Outlook</th>
+            </tr>
+          </thead>
+          <tbody id="capacity-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
